@@ -12,6 +12,18 @@
 - 保存与备份更可靠；长任务中途停止会留下已完成的部分，退出后还可恢复；上游更新可三方合并；交接包可再导入。
 - 待审阅时右侧有改动清单；多处细化可逐处确认；偏好可设为所有作品并导入导出；第一次铺整体前可先看多视角备忘；可导出离线 HTML、Markdown 表格和交接 zip 包。
 
+## 下载
+
+本仓库目前没有已发布的 GitHub Release 安装包。请从源码运行。GitHub 自动生成的 Source code zip/tar 不算安装包。
+
+## 界面截图
+
+以下两张是开发机上已有的真实产品窗口截图，标题栏为 **渐进 Refiner v2.0.0**。项目是示例「产品发布执行计划」，模型标识为 `fake-pro-2026-10-preview`，画面中无 API Key。这些图不是 Windows 安装后截取。
+
+![大纲工作台](docs/screenshots/01-workbench.png)
+
+![逐条改动审阅](docs/screenshots/02-main-or-result.png)
+
 ## 技术栈
 
 - Electron + TypeScript
@@ -59,6 +71,18 @@ npm run build
 - Text you edited yourself is not overwritten by later AI steps.
 - More reliable saves and backups; cancelling a long multi-refine keeps finished parts and can resume after a crash; upstream changes can be three-way merged; handoff zips can be imported again.
 - Review sidebar for added/changed/removed parts; optional confirm-each when refining several places; preferences can be global and imported/exported; a short multi-perspective memo before the first outline; export a self-contained HTML page, Markdown tables, or a zip handoff pack.
+
+## Downloads
+
+This repository has no published GitHub Release installer. Run it from source. The automatic Source code zip/tar from GitHub is not an installer.
+
+### Screenshots
+
+These two images are real product-window captures already present on the development machine. The title bar shows **渐进 Refiner v2.0.0**. The project is the sample “产品发布执行计划”, and the model badge reads `fake-pro-2026-10-preview`; no API key is visible. They were not taken after a Windows install.
+
+![Outline workbench](docs/screenshots/01-workbench.png)
+
+![Per-change review](docs/screenshots/02-main-or-result.png)
 
 ## Tech stack
 
