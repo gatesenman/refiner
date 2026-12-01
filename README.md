@@ -16,12 +16,11 @@
 
 ## 界面截图
 
-仓库里目前还没有已提交的真实产品界面截图（图标、logo 或品牌图不算）。请不要把下列预留路径当成已经存在的图片去引用（避免破链）。待在真实运行窗口中截取后放入：
+以下两张是开发机上已有的真实产品窗口截图，标题栏为 **渐进 Refiner v2.0.0**。项目是示例「产品发布执行计划」，模型标识为 `fake-pro-2026-10-preview`，画面中无 API Key。这些图不是 Windows 安装后截取。
 
-- `docs/screenshots/01-workbench.png`
-- `docs/screenshots/02-main-or-result.png`
+![大纲工作台](docs/screenshots/01-workbench.png)
 
-截图说明必须写明操作系统、软件版本、是否示例/演示数据，以及是否在 Windows 安装后截取。
+![逐条改动审阅](docs/screenshots/02-main-or-result.png)
 
 ## 技术栈
 
@@ -73,14 +72,13 @@ npm run build
 
 This repository has no published GitHub Release installer. Run it from source. The automatic Source code zip/tar from GitHub is not an installer.
 
-## Screenshots
+### Screenshots
 
-No real product-window screenshot has been committed yet (icons, logos, and brand art do not count). Do not add markdown image links to the reserved paths below until the files exist (that would be a broken link). After a live capture, place:
+These two images are real product-window captures already present on the development machine. The title bar shows **渐进 Refiner v2.0.0**. The project is the sample “产品发布执行计划”, and the model badge reads `fake-pro-2026-10-preview`; no API key is visible. They were not taken after a Windows install.
 
-- `docs/screenshots/01-workbench.png`
-- `docs/screenshots/02-main-or-result.png`
+![Outline workbench](docs/screenshots/01-workbench.png)
 
-Captions must state the OS, version, whether the data is sample/demo, and whether the shot was taken after a Windows install.
+![Per-change review](docs/screenshots/02-main-or-result.png)
 
 ## Tech stack
 
