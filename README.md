@@ -29,6 +29,10 @@ Progressive AI writing and review tool that protects your manual edits
 
 *Item-by-item expansion with an AI confirmation prompt*
 
+![Project plan “A three-day team outing”: agent log and expert-mode checks](docs/screenshots/03-project-plan.png)
+
+*Project plan “A three-day team outing”: agent log and expert-mode checks*
+
 ## Features
 
 - Simple mode keeps only the controls needed to finish the job; expert mode shows agent roles and the pipeline.

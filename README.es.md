@@ -29,6 +29,10 @@ Herramienta progresiva de escritura y revisión con IA que protege sus ediciones
 
 *Expansión elemento a elemento con confirmación de la IA*
 
+![Plan del proyecto «Organizar un team building de tres días»: registro de agentes y comprobaciones en modo experto](docs/screenshots/03-project-plan.png)
+
+*Plan del proyecto «Organizar un team building de tres días»: registro de agentes y comprobaciones en modo experto*
+
 ## Funciones
 
 - El modo simple conserva solo los controles necesarios para terminar el trabajo; el modo experto muestra los roles de agente y la canalización.
