@@ -10,15 +10,6 @@ export function hostOf(url: string): string {
   try { return new URL(url).host || url; } catch { return url || '（未填写）'; }
 }
 
-/** 本地校验 Base URL：返回提示文案或 null */
-export function checkBaseUrl(url: string): string | null {
-  const u = (url ?? '').trim();
-  if (!u) return '请填写接口地址（Base URL）';
-  if (!/^https?:\/\//i.test(u)) return '地址需以 http:// 或 https:// 开头';
-  try { new URL(u); } catch { return '地址格式不正确，例如 https://api.deepseek.com/v1'; }
-  return null;
-}
-
 function isPrivateOrLoopbackHost(hostname: string): boolean {
   const h = hostname.replace(/^\[|\]$/g, '').toLowerCase();
   if (h === 'localhost' || h === '::1' || h === '0.0.0.0') return true;
@@ -27,6 +18,20 @@ function isPrivateOrLoopbackHost(hostname: string): boolean {
   if (/^192\.168(?:\.\d{1,3}){2}$/.test(h)) return true;
   if (/^172\.(1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2}$/.test(h)) return true;
   return false;
+}
+
+/** 本地校验 Base URL：返回提示文案或 null */
+export function checkBaseUrl(url: string): string | null {
+  const u = (url ?? '').trim();
+  if (!u) return '请填写接口地址（Base URL）';
+  if (!/^https?:\/\//i.test(u)) return '地址需以 http:// 或 https:// 开头';
+  try {
+    const parsed = new URL(u);
+    if (parsed.username || parsed.password) return '地址不能包含用户名或密码，请把密钥写在 API Key 里';
+  } catch {
+    return '地址格式不正确，例如 https://api.deepseek.com/v1';
+  }
+  return null;
 }
 
 export function isLocalUrl(url: string): boolean {
