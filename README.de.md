@@ -29,6 +29,10 @@ Fortschreitendes KI-Schreib- und Prüfungswerkzeug, das Ihre manuellen Änderung
 
 *Punktweise Erweiterung mit KI-Bestätigungsdialog*
 
+![Projektplan „Dreitägiges Teambuilding planen“: Agentenprotokoll und Prüfungen im Expertenmodus](docs/screenshots/03-project-plan.png)
+
+*Projektplan „Dreitägiges Teambuilding planen“: Agentenprotokoll und Prüfungen im Expertenmodus*
+
 ## Funktionen
 
 - Der einfache Modus behält nur die Steuerelemente, die zum Abschluss der Aufgabe nötig sind; der Expertenmodus zeigt Agentenrollen und die Pipeline.

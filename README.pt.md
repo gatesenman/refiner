@@ -29,6 +29,10 @@ Ferramenta progressiva de escrita e revisão com IA que protege as suas ediçõe
 
 *Expansão item a item com confirmação da IA*
 
+![Plano do projeto «Planear um team building de três dias»: registo de agentes e verificações em modo especialista](docs/screenshots/03-project-plan.png)
+
+*Plano do projeto «Planear um team building de três dias»: registo de agentes e verificações em modo especialista*
+
 ## Funcionalidades
 
 - O modo simples conserva apenas os controlos necessários para concluir o trabalho; o modo especialista mostra os papéis de agente e o pipeline.

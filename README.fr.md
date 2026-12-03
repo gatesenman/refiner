@@ -29,6 +29,10 @@ Outil progressif d'écriture et de relecture IA qui protège vos modifications m
 
 *Développement élément par élément avec confirmation de l’IA*
 
+![Plan du projet « Organiser un team building de trois jours » : journal des agents et contrôles en mode expert](docs/screenshots/03-project-plan.png)
+
+*Plan du projet « Organiser un team building de trois jours » : journal des agents et contrôles en mode expert*
+
 ## Fonctionnalités
 
 - Le mode simple ne garde que les commandes nécessaires pour terminer le travail ; le mode expert affiche les rôles d'agent et le pipeline.
