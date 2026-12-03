@@ -19,6 +19,7 @@ function normalizeWidth(s: string): string {
 /** 从一段文字中按单位抽取数字；算式取等号后的结果，“另计/另加/+”连接的多项求和 */
 export function parseAmount(text: string, unit: string): number | undefined {
   if (!text || !unit) return undefined;
+  text = normalizeWidth(text);
   const u = unit === '元' ? '(?:元|块)' : unit === '天' ? '(?:人天|个工作日|工作日|天)' : unit === '小时' || unit === 'h' ? '(?:小时|h|H)' : esc(unit);
   const re = new RegExp(`(-?\\d[\\d,，]*(?:\\.\\d+)?)\\s*(万|千|百|k|K|w|W)?\\s*${u}(?![/／]|每)`, 'g');
   const hits: { v: number; at: number }[] = [];
