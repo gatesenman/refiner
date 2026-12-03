@@ -39,15 +39,21 @@ export function priceFor(model: string, table: Record<string, Price> = DEFAULT_P
   return keys[0] ? table[keys[0]] : null;
 }
 
+function nonNegFinite(n: number): number {
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
 export function costOf(u: Usage, model: string, table?: Record<string, Price>): number | null {
   const p = priceFor(model, table);
   if (!p) return null;
-  return (u.input * p.input + u.output * p.output) / 1e6;
+  if (!Number.isFinite(u.input) || !Number.isFinite(u.output)) return null;
+  return (nonNegFinite(u.input) * p.input + nonNegFinite(u.output) * p.output) / 1e6;
 }
 
 export function addUsage(t: UsageTotal | undefined, u: Usage, cost: number | null): UsageTotal {
   const b = t ?? { input: 0, output: 0, cost: 0, runs: 0 };
-  return { input: b.input + u.input, output: b.output + u.output, cost: b.cost + (cost ?? 0), runs: b.runs + 1 };
+  const addCost = cost != null && Number.isFinite(cost) && cost > 0 ? cost : 0;
+  return { input: b.input + nonNegFinite(u.input), output: b.output + nonNegFinite(u.output), cost: b.cost + addCost, runs: b.runs + 1 };
 }
 
 /**
@@ -73,4 +79,4 @@ export function checkBudget(budget: Budget | undefined, estCost: number | null, 
 }
 
 export function fmtTokens(n: number): string { return n >= 10000 ? `${(n / 1000).toFixed(0)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n); }
-export function fmtCost(c: number): string { return c === 0 ? '¥0' : c < 0.01 ? `¥${c.toFixed(4)}` : `¥${c.toFixed(2)}`; }
+export function fmtCost(c: number): string { if (!Number.isFinite(c) || c <= 0) return '¥0'; return c < 0.01 ? `¥${c.toFixed(4)}` : `¥${c.toFixed(2)}`; }
