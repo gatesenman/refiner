@@ -1,54 +1,33 @@
-# 渐进 Refiner
+# Refiner
 
-**2.13.0** · 渐进式内容精修工具：先让 AI 大胆铺开整体，再一步步只改你选中的部分；你亲手改过的内容会被保护。
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
-## 功能特性
+Progressive AI writing and review tool that protects your manual edits
 
-- 默认简单模式，界面只保留完成任务所需控件；专家模式可查看智能体分工与流水线。
-- 演示模式无需 API Key，可用内置例子走完流程。
-- 可从已有 Word / PDF / Excel / XMind 等材料开始，支持参考资料、拖拽排序、并排对比版本。
-- 运行中显示生成内容，统计 tokens 与费用，支持预算上限、自动备份与 API Key 加密。
-- 你改过的内容不会被后续 AI 步骤覆盖。
-- 保存与备份更可靠；长任务中途停止会留下已完成的部分，退出后还可恢复；上游更新可三方合并；交接包可再导入。
-- 待审阅时右侧有改动清单；多处细化可逐处确认；偏好可设为所有作品并导入导出；第一次铺整体前可先看多视角备忘；可导出离线 HTML、Markdown 表格和交接 zip 包。
+**Latest release:** [v2.13.0](https://github.com/gatesenman/refiner/releases/tag/v2.13.0)
 
-## 技术栈
+**2.13.0** · A progressive refinement tool: let AI sketch the whole piece first, then tighten only what you select. Edits you make yourself are protected.
+
+- Simple mode keeps only the controls needed to finish the job; expert mode shows agent roles and the pipeline.
+- Demo mode needs no API key and can run built-in examples end to end.
+- Start from existing Word / PDF / Excel / XMind materials, with references, drag-and-drop ordering, and side-by-side version compare.
+- Live generation preview, token and cost tracking, budget caps, automatic backups, and encrypted API keys.
+- Text you edited yourself is not overwritten by later AI steps.
+- More reliable saves and backups; cancelling a long multi-refine keeps finished parts and can resume after a crash; upstream changes can be three-way merged; handoff zips can be imported again.
+- Review sidebar for added/changed/removed parts; optional confirm-each when refining several places; preferences can be global and imported/exported; a short multi-perspective memo before the first outline; export a self-contained HTML page, Markdown tables, or a zip handoff pack.
 
 - Electron + TypeScript
 - Vitest
 
-## 从源码运行
+## Screenshots
 
-源码在仓库根目录。本仓库不包含安装包。`package.json` 版本为 2.13.0。
+![Outline workbench for a product plan](docs/screenshots/01-workbench.png)
 
-```bash
-npm install
-npm start            # 需先按 README 构建，或查看其 start/build 脚本
-npm test
-npm run build
-```
-使用说明见 `文档/使用说明.md`（文档中的版本号以 package.json 为准，当前为 2.13.0）。
+*Outline workbench for a product plan*
 
-## 文档
+![Item-by-item expansion with an AI confirmation prompt](docs/screenshots/02-item-review.png)
 
-- [使用说明](文档/使用说明.md)
-- [规划文档](文档/规划文档.md)
-
-## 贡献
-
-欢迎通过 Issue 和 Pull Request 参与，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。参与时请遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
-
-## 许可证
-
-本仓库尚未附带 LICENSE 文件，许可证未指定。
-
----
-
-## English
-
-# Refiner
-
-**2.13.0** · A progressive refinement tool: let AI sketch the whole piece first, then tighten only what you select. Edits you make yourself are protected.
+*Item-by-item expansion with an AI confirmation prompt*
 
 ## Features
 
@@ -60,12 +39,12 @@ npm run build
 - More reliable saves and backups; cancelling a long multi-refine keeps finished parts and can resume after a crash; upstream changes can be three-way merged; handoff zips can be imported again.
 - Review sidebar for added/changed/removed parts; optional confirm-each when refining several places; preferences can be global and imported/exported; a short multi-perspective memo before the first outline; export a self-contained HTML page, Markdown tables, or a zip handoff pack.
 
-## Tech stack
+## Requirements
 
 - Electron + TypeScript
 - Vitest
 
-## Getting started
+## Installation
 
 Source is at the repository root. This repository does not include installers. `package.json` reports version 2.13.0.
 
@@ -77,15 +56,19 @@ npm run build
 ```
 The user guide is `文档/使用说明.md` (trust package.json for the current version, now 2.13.0).
 
-## Documentation
+## Tech stack
 
-- [使用说明](文档/使用说明.md)
-- [规划文档](文档/规划文档.md)
+- Electron + TypeScript
+- Vitest
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately via [SECURITY.md](SECURITY.md). This project follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md), and follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) when participating.
+
+## Security
+
+Please report vulnerabilities privately via [GitHub Security Advisories](https://github.com/gatesenman/refiner/security/advisories/new). Do not open public issues for security reports. See [SECURITY.md](SECURITY.md).
 
 ## License
 
-No LICENSE file is included in this repository; the license is unspecified.
+This project is licensed under the MIT license. See the [LICENSE](LICENSE) file for details.
