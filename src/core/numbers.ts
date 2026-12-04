@@ -11,10 +11,15 @@ export function unitOf(p: PropDef): string { return /[（(]\s*([^)）]+?)\s*[)�
 
 const MUL: Record<string, number> = { 万: 10000, 千: 1000, k: 1000, K: 1000, w: 10000, W: 10000, 百: 100 };
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const FULLWIDTH_DIGIT: Record<string, string> = { '０':'0','１':'1','２':'2','３':'3','４':'4','５':'5','６':'6','７':'7','８':'8','９':'9','，':',','．':'.' };
+function normalizeWidth(s: string): string {
+  return s.replace(/[０-９，．]/g, (ch) => FULLWIDTH_DIGIT[ch] ?? ch);
+}
 
 /** 从一段文字中按单位抽取数字；算式取等号后的结果，“另计/另加/+”连接的多项求和 */
 export function parseAmount(text: string, unit: string): number | undefined {
   if (!text || !unit) return undefined;
+  text = normalizeWidth(text);
   const u = unit === '元' ? '(?:元|块)' : unit === '天' ? '(?:人天|个工作日|工作日|天)' : unit === '小时' || unit === 'h' ? '(?:小时|h|H)' : esc(unit);
   const re = new RegExp(`(-?\\d[\\d,，]*(?:\\.\\d+)?)\\s*(万|千|百|k|K|w|W)?\\s*${u}(?![/／]|每)`, 'g');
   const hits: { v: number; at: number }[] = [];
@@ -37,8 +42,18 @@ export function parseAmount(text: string, unit: string): number | undefined {
 }
 
 /** 为空的 number 属性从说明（及标题）中抽取，标记为推断；手动改过（pinned）的字段不动 */
+function parseKeyedNumber(text: string, label: string): number | undefined {
+  if (!text || !label) return undefined;
+  const t = normalizeWidth(text);
+  const re = new RegExp(esc(label) + String.raw`\s*[:：]\s*(-?\d[\d,]*(?:\.\d+)?)`);
+  const m = re.exec(t);
+  if (!m) return undefined;
+  const v = parseFloat(m[1].replace(/,/g, ''));
+  return Number.isNaN(v) ? undefined : v;
+}
+
 export function fillNumbers(root: ArtNode, m: TypeManifest): { root: ArtNode; filled: number } {
-  const props = numberProps(m).map((p) => ({ p, unit: unitOf(p) })).filter((x) => x.unit);
+  const props = numberProps(m).map((p) => ({ p, unit: unitOf(p) }));
   if (!props.length) return { root, filled: 0 };
   let filled = 0;
   const rec = (n: ArtNode): ArtNode => {
@@ -47,11 +62,12 @@ export function fillNumbers(root: ArtNode, m: TypeManifest): { root: ArtNode; fi
       const cur = out.props?.[p.key];
       if (cur !== undefined && cur !== null && cur !== '') {
         // 模型把数字写成了字符串：“4,500” → 4500
-        if (typeof cur === 'string') { const v = parseAmount(cur + unit, unit) ?? parseFloat(cur.replace(/[,，\s]/g, '')); if (!Number.isNaN(v)) { out = { ...out, props: { ...out.props, [p.key]: v } }; } }
+        if (typeof cur === 'string') { const v = (unit ? parseAmount(cur + unit, unit) : undefined) ?? parseFloat(normalizeWidth(cur).replace(/[,\s]/g, '')); if (!Number.isNaN(v)) { out = { ...out, props: { ...out.props, [p.key]: v } }; } }
         continue;
       }
       if (out.pinned?.includes('props.' + p.key)) continue;
-      const v = parseAmount(out.content ?? '', unit) ?? parseAmount(out.title, unit);
+      const v = (unit ? parseAmount(out.content ?? '', unit) ?? parseAmount(out.title, unit) : undefined)
+        ?? parseKeyedNumber(out.content ?? '', p.label) ?? parseKeyedNumber(out.title, p.label);
       if (v === undefined) continue;
       out = { ...out, props: { ...(out.props ?? {}), [p.key]: v }, inferred: [...new Set([...(out.inferred ?? []), p.key])] };
       filled++;
