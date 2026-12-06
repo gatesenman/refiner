@@ -29,8 +29,8 @@ npm run build
 ```
 使用說明見 `文檔/使用說明.md`（文檔中的版本號以 package.json 為準，當前爲 2.13.0）。
 
-- [使用說明](文檔/使用說明.md)
-- [規劃文檔](文檔/規劃文檔.md)
+- [使用說明](文档/使用说明.md)
+- [規劃文檔](文档/规划文档.md)
 
 歡迎通過 Issue 和 Pull Request 參與，詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。安全問題請按 [SECURITY.md](SECURITY.md) 私下報告。參與時請遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
